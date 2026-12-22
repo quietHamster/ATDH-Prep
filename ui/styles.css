@@ -1,0 +1,166 @@
+/* Carried over unchanged from the prototype, plus Phase 2 additions at the end. */
+:root{--ink:#1d2733;--mut:#5d6b7c;--line:#dfe5ec;--bg:#f6f8fa;--card:#fff;--acc:#0f6e6e;--acc2:#e6f2f1;--ok:#1f7a3d;--okb:#e8f5ec;--bad:#b3261e;--badb:#fbeceb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+header{background:var(--ink);color:#fff;padding:22px 20px 0}
+.wrap{max-width:1040px;margin:0 auto}
+h1{margin:0 0 4px;font-size:22px;letter-spacing:.2px}.sub{color:#b9c4d0;font-size:14px;margin-bottom:16px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#c8d2dc;padding:10px 12px;font:inherit;font-size:14px;cursor:pointer;border-radius:8px 8px 0 0}
+nav button.on{background:var(--bg);color:var(--ink);font-weight:600}
+main{padding:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.rule{font-size:14.5px;color:#334}.rule b{color:var(--ink)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bar .sp{flex:1}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc);border:1px solid #b7d6d4}
+.btn:disabled{opacity:.5;cursor:default}
+.setsel{display:flex;align-items:center;gap:6px;font-size:14px}
+.setsel input{width:64px;padding:7px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:8px}
+.score{font-weight:700;color:var(--acc)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.q.ok{border-color:#9fd3b0;background:linear-gradient(#fff,#fff) padding-box}
+.q.bad{border-color:#eab0ab}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+.qn{font-weight:700;color:var(--acc);font-size:13px;letter-spacing:.4px;text-transform:uppercase}
+.qp{font-size:15px}
+.fig{display:flex;justify-content:center;padding:6px 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.arrow{color:#8a97a8;font-size:20px}
+.view{display:inline-flex;flex-direction:column;align-items:center}
+.cap{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.5px;margin-top:2px}
+.tfe{display:grid;grid-template-columns:auto auto;gap:6px 18px;align-items:end}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.opts.list{justify-content:flex-start}
+.opt{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:10px;padding:8px 10px 6px;cursor:pointer;background:#fff;min-width:64px;transition:border-color .1s}
+.opts.list .opt{flex-direction:row;padding:8px 14px}
+.opt:hover{border-color:#a9c9c7}
+.opt.sel{border-color:var(--acc);background:var(--acc2)}
+.opt.right{border-color:var(--ok);background:var(--okb)}
+.opt.wrong{border-color:var(--bad);background:var(--badb)}
+.lt{font-weight:700;font-size:13px;color:var(--mut)}
+.seq{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.exp{margin-top:12px;font-size:14px;background:#f4f7f9;border-radius:8px;padding:10px 12px;color:#2b3846}
+.minirow{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;align-items:flex-end}
+.mark{font-weight:700;font-size:13px;margin-left:auto}.mark.ok{color:var(--ok)}.mark.bad{color:var(--bad)}
+.link{background:none;border:0;color:var(--acc);font:inherit;font-size:13px;cursor:pointer;padding:0;margin-left:auto;text-decoration:underline}
+.grid6{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.tile:hover{border-color:#a9c9c7}.tile h3{margin:0 0 4px;font-size:15px}.tile p{margin:0;font-size:13px;color:var(--mut)}
+table.res{border-collapse:collapse;width:100%;font-size:14px}table.res td,table.res th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+.note{font-size:13px;color:var(--mut)}
+.obj svg{display:block}
+@media (max-width:600px){main{padding:12px}.q{padding:12px}}
+/* ---- Phase 2 additions ---- */
+.note.saved{color:var(--ok)}
+.note.err{color:var(--bad)}
+.btn.danger{background:var(--bad);color:#fff;border:0}
+.btn.sec.danger{background:#fff;color:var(--bad);border:1px solid #eab0ab}
+.confirm{margin-top:12px;border:1px solid #eab0ab;background:var(--badb);border-radius:10px;padding:12px 14px}
+.confirm p{margin:0 0 10px;font-size:14px}
+/* Phase 4: difficulty picker and questions still being drawn */
+.setsel select.lvl{margin-left:8px;padding:4px 6px;font:inherit;border:1px solid #bbb;border-radius:6px;background:#fff}
+.q.loading{min-height:60px;opacity:.75}
+.note.err{color:#b00020}
+/* Phase 5: question groups (Cube Counting) and angle panels */
+.grp{display:inline-block;font-size:12.5px;font-weight:600;color:var(--mut);margin-right:4px}
+.fig svg{max-width:100%;height:auto}
+/* Phase 6: dashboard, score trend, missed-question review, cube walk-through */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .k{font-size:12.5px;color:var(--mut);font-weight:600}
+.stat .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0}
+.stat .s{font-size:12.5px;color:var(--mut)}
+.stat a{color:var(--acc)}
+h3.h{margin:0 0 8px;font-size:15px}
+.hrow{display:flex;align-items:center;gap:10px;margin-bottom:6px}.hrow .sp{flex:1}.hrow h3.h{margin:0}
+table.dash td{vertical-align:middle}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+table.res th.num,table.res td.num{text-align:right}
+.meter{display:inline-block;width:110px;height:8px;background:#e9eef2;border-radius:4px;margin-right:8px;vertical-align:middle;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace{font-size:13px}.pace.ok{color:var(--ok)}.pace.bad{color:var(--bad)}
+.chart{display:block;max-width:100%;height:auto}
+.chart .g{stroke:#e6ebf0;stroke-width:1}
+.chart .ax{font-size:11px;fill:var(--mut)}
+.chart .ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round}
+.pt{fill:var(--acc);stroke:#fff;stroke-width:2}.pt.ft{fill:var(--ink)}
+.chart .lbl{font-size:12px;font-weight:700;fill:var(--ink)}
+.hit{cursor:default}.hit:hover .pt{stroke:var(--acc2);stroke-width:3}
+.legend{display:flex;gap:16px;align-items:center;font-size:13px;margin:2px 0 4px}.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend .pt{stroke:none}
+details.tbl{margin-top:8px;font-size:13px}details.tbl summary{cursor:pointer;color:var(--acc)}
+.chip{margin-left:auto;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--badb);color:var(--bad)}
+.chip.ok{background:var(--okb);color:var(--ok)}
+.rvstem{margin:0 0 6px}
+.rvbar{display:flex;gap:12px;align-items:center;margin-top:10px}.rvbar .mark{margin-left:0}
+.opt .tag{font-size:11px;font-weight:700;margin-top:2px}.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}
+.opts.list .opt .tag{margin:0 0 0 10px}
+.opt.pick:hover{border-color:var(--acc)}
+.rv:not(:has(.pick)) .opt{cursor:default}
+.walk{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.walk svg{flex:none;background:#fff;border-radius:6px}
+.walk ul{margin:4px 0 4px 18px;padding:0}
+/* ---- Phase 7 (Module 2: Biology and General Chemistry) ---- */
+nav{flex-direction:column;gap:0}
+nav .nrow1,nav .nrow2{display:flex;gap:4px;flex-wrap:wrap}
+nav .nrow1{margin-bottom:6px}
+nav .nrow1 button{border-radius:8px;padding:7px 10px;border:1px solid #3c4a5a;font-size:14px}
+nav .nrow1 button.on{background:#fff;color:var(--ink);border-color:#fff}
+nav .nrow1 button[data-t="data"]{margin-left:auto}
+.tile .cnt{margin-top:6px;font-size:12px;color:var(--acc)}
+.exp ul.whys{margin:6px 0 4px 18px;padding:0}.exp ul.whys li{margin:2px 0}
+.exp .ref{font-size:12.5px;color:var(--mut);margin-top:4px}
+.opts.list .opt{align-items:baseline;gap:8px;text-align:left}
+.secpick{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.secpick button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.secpick button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.calc{position:fixed;right:18px;bottom:18px;width:236px;background:#fff;border:1px solid #b7c3cf;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:10px;z-index:30;outline:none}
+.calc .hrow{display:flex;align-items:center;margin-bottom:6px}.calc .sp{flex:1}
+.calc .disp{font:600 22px/1.2 ui-monospace,Consolas,monospace;text-align:right;background:#f1f4f7;border-radius:8px;padding:8px 10px;margin-bottom:8px;overflow:hidden;white-space:nowrap}
+.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc .keys button{font:inherit;font-size:15px;padding:9px 0;border:1px solid var(--line);border-radius:8px;background:#fafbfc;cursor:pointer}
+.calc .keys button.op{background:var(--acc2);color:var(--acc);font-weight:700}
+.overlay{position:fixed;inset:0;background:rgba(20,28,38,.45);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+.overlay .sheet{background:#fff;border-radius:12px;padding:14px 16px;max-width:1100px;width:100%;max-height:96vh;overflow:auto}
+.overlay .hrow{display:flex;align-items:center;margin-bottom:10px}.overlay .sp{flex:1}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(46px,1fr));grid-template-rows:repeat(7,auto) 10px auto auto;gap:2px}
+.pt .el{border:1px solid #c9d3dd;border-radius:4px;padding:2px 3px;display:flex;flex-direction:column;align-items:center;line-height:1.1;background:#fbfcfd;min-height:46px}
+.pt .el .z{font-size:10px;color:var(--mut);align-self:flex-start}.pt .el b{font-size:15px}.pt .el .m{font-size:10px}
+.pt .el.gap{background:#eef2f6}.pt .lab{font-size:11px;color:var(--mut);align-self:center}
+.opts.col{flex-direction:column;align-items:stretch;gap:8px}
+.opts.col .opt{min-width:0}
+#topic{max-width:220px}
+/* Module 3: Reading Comprehension (passage beside questions). */
+#app.wide{max-width:1320px}
+.rcwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.rcpass{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.rcp .rct{margin:0 0 10px;font-size:17px}
+.rcp p{margin:0 0 12px;font-size:15.5px;line-height:1.6;position:relative;padding-left:30px}
+.rcp .pn{position:absolute;left:0;top:1px;font-size:12px;font-weight:700;color:var(--acc);background:var(--acc2);border-radius:6px;padding:0 6px}
+.rcp p.cite{background:#fff8dc;border-radius:6px;box-shadow:0 0 0 6px #fff8dc}
+.rcpass.hlon{cursor:text}.rcpass.hlon mark.hl{cursor:pointer}
+mark.hl{background:#ffe98a;color:inherit;border-radius:2px}
+.rcqs .opts.list .opt{width:100%}
+.rcnote{margin:0 0 10px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}.ptabs .btn.on{background:var(--acc);color:#fff}.ptabs .cnt{font-weight:400;font-size:12px;opacity:.8}
+#hl.on{background:#ffe98a;color:var(--ink);border-color:#e0c64f}
+.timer.over{color:var(--bad)}
+.rclist tr.pick{cursor:pointer}.rclist tr.pick:hover td{background:var(--acc2)}
+.rv .fig .rcp{position:relative;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px 16px;text-align:left;width:100%}
+.rv .fig:has(.rcp){display:block}
+@media (max-width:900px){.rcwrap{grid-template-columns:1fr}.rcpass{position:static;max-height:none}}
+/* Quantitative Reasoning tables and graphs */
+table.qtab{border-collapse:collapse;font-size:14px;background:#fff;margin:0 auto}
+table.qtab caption{font-weight:bold;padding:0 0 6px}
+table.qtab th,table.qtab td{border:1px solid #555;padding:5px 12px;text-align:center}
+table.qtab th{background:#f1f1f1}
+table.qtab td.n{text-align:right}
+table.qtab tr.tot th,table.qtab tr.tot td{font-weight:bold;border-top:2px solid #222}
+.qnote{font-size:12px;color:#555;text-align:center;margin-top:4px}
+.fig:has(.qtab){flex-direction:column;align-items:center}
+
+/* Non-affiliation notice at the bottom of every page */
+footer{padding:4px 20px 18px;font-size:12px;color:var(--mut)}
+footer .wrap{border-top:1px solid var(--line);padding-top:10px}

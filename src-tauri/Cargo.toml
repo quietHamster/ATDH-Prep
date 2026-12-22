@@ -1,0 +1,31 @@
+[package]
+name = "atdh-prep"
+version = "0.9.1"
+description = "ATDH Prep: offline practice for the ADA Admission Test for Dental Hygiene"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "atdh_prep_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

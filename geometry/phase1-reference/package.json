@@ -1,0 +1,17 @@
+{
+  "name": "phase1-engine-test",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "replicad": "^1.2.2",
+    "replicad-opencascadejs": "^1.2.1"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "atdh-prep",
+  "private": true,
+  "version": "0.9.1",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "tauri": "tauri",
+    "app:dev": "tauri dev",
+    "app:build": "tauri build",
+    "review:sheets": "vitest run -c vitest.dev.config.ts scripts/dev/view-sheet scripts/dev/aper-sheet scripts/dev/spatial-sheet scripts/dev/phase5-sheets",
+    "review:reading": "vitest run -c vitest.dev.config.ts scripts/dev/rc-sheets",
+    "review:science": "vitest run -c vitest.dev.config.ts scripts/dev/sci-sheets",
+    "demo:history": "vitest run -c vitest.dev.config.ts scripts/dev/demo-history",
+    "sweep": "vitest run -c vitest.dev.config.ts scripts/dev/sweep"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.9.0",
+    "polygon-clipping": "^0.15.7",
+    "replicad": "^1.2.2",
+    "replicad-opencascadejs": "^1.2.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "@types/node": "^22.20.8",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.9.0",
+    "vite": "^7.1.0",
+    "vitest": "^5.1.2"
+  }
+}

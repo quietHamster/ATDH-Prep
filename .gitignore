@@ -1,0 +1,32 @@
+# Dependencies (npm ci recreates them)
+node_modules/
+
+# Build output
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Installers and release files (attach them to a GitHub Release instead)
+*.exe
+*.msi
+*.zip
+
+# Review sheets, spot-check sheets and other generated files
+out/
+
+# Local data: never commit a student's progress or exports
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.csv
+
+# Logs, secrets and editor or OS files
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
