@@ -1,4 +1,4 @@
-// ATDH Prep UI. This is the prototype's UI carried over unchanged in look and behaviour,
+// Dolphin Preparation UI. This is the prototype's UI carried over unchanged in look and behaviour,
 // with Phase 2 additions only:
 //   1. every graded drill set and Full Test is saved to SQLite (attempts + session),
 //   2. the last set number is remembered between runs (settings table),
@@ -284,7 +284,7 @@ async function data() {
   $('dbody').innerHTML = `
   <div class="panel"><div class="bar" style="position:static;border:0;padding:0;margin:0 0 10px"><b>Recent sessions</b> <span class="note">${s.sessionCount} saved, ${s.attemptCount} questions</span><div class="sp"></div><button class="btn" id="export">Export my progress (CSV)</button></div>
   <div id="exportmsg"></div>${sessionsTable(s)}</div>
-  <div class="panel"><h3 style="margin:0 0 6px;font-size:15px">Uninstall ATDH Prep</h3>
+  <div class="panel"><h3 style="margin:0 0 6px;font-size:15px">Uninstall Dolphin Preparation</h3>
   <p class="note" style="margin:0 0 10px">Removes the app from this computer and <b>deletes your saved progress</b>. Files you exported stay where you saved them.</p>
   <button class="btn sec danger" id="uninst">Uninstall...</button><div id="uconfirm"></div></div>
   <p class="note">Version ${esc(info.version)} &middot; Data folder: ${esc(info.dataDir)}</p>`;
@@ -298,7 +298,7 @@ async function data() {
   };
   $('export').onclick = () => doExport($('exportmsg'));
   $('uninst').onclick = () => {
-    $('uconfirm').innerHTML = `<div class="confirm"><p><b>Uninstall ATDH Prep and delete your saved progress?</b> This cannot be undone.</p>
+    $('uconfirm').innerHTML = `<div class="confirm"><p><b>Uninstall Dolphin Preparation and delete your saved progress?</b> This cannot be undone.</p>
       <div class="row" style="justify-content:flex-start"><button class="btn sec" id="uexp">Export my progress first</button><button class="btn danger" id="ugo">Uninstall now</button><button class="btn sec" id="uno">Cancel</button></div><div id="umsg"></div></div>`;
     $('uexp').onclick = () => doExport($('umsg'));
     $('uno').onclick = () => { $('uconfirm').innerHTML = ''; };

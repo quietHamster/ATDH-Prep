@@ -1,4 +1,4 @@
-# ATDH Prep, Phase 1: replicad engine test
+# Dolphin Preparation, Phase 1: replicad engine test
 
 Self-contained test of replicad 1.2.2 + replicad-opencascadejs 1.2.1 (OpenCascade WASM) in Node 22.
 All test solids are original shapes made for this test. Nothing comes from the ADA sample PDF.

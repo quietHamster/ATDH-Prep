@@ -1,14 +1,14 @@
-# Building ATDH Prep and running the release check
+# Building Dolphin Preparation and running the release check
 
 This guide replaces the earlier per-phase `WINDOWS-BUILD-AND-RELEASE-CHECK.md` files and
-`SETUP-REQUIREMENTS.md`. It is current for app version **0.9.1**.
+`SETUP-REQUIREMENTS.md`. It is current for app version **0.9.2**.
 
 There are two kinds of machine:
 
 | Machine | What it does | What it needs |
 |---|---|---|
 | **Student PC** | Installs and uses the app | Windows 10 or 11 (64-bit). WebView2 (already part of Windows). Nothing else. |
-| **Build PC** | Turns the source into `ATDH Prep_0.9.1_x64-setup.exe` | C++ Build Tools, Rust, Node.js, internet for the first build |
+| **Build PC** | Turns the source into `Dolphin Preparation - Practice for the ATDH_0.9.2_x64-setup.exe` | C++ Build Tools, Rust, Node.js, internet for the first build |
 
 Build once, then copy the single setup `.exe` to any student PC.
 About 45 minutes the first time (mostly installing tools), about 15 minutes after that.
@@ -63,16 +63,16 @@ already installed: `rustup update stable`.
 ## 2. Build
 
 Put the source in a **short path with no spaces** outside OneDrive, for example
-`C:\dev\atdh-prep`.
+`C:\dev\dolphin-preparation-atdh`.
 
-- **From the source zip:** unzip it into `C:\dev\atdh-prep`. The zip holds one folder,
-  `app`, so the project folder is `C:\dev\atdh-prep\app`.
-- **From git:** `git clone <repo-url> C:\dev\atdh-prep\app`.
+- **From the source zip:** unzip it into `C:\dev\dolphin-preparation-atdh`. The zip holds one folder,
+  `app`, so the project folder is `C:\dev\dolphin-preparation-atdh\app`.
+- **From git:** `git clone <repo-url> C:\dev\dolphin-preparation-atdh\app`.
 
 Every command in this guide runs in that project folder, the one that holds
 `package.json` (`npm ci` fails with `EUSAGE` anywhere else):
 
-    cd C:\dev\atdh-prep\app
+    cd C:\dev\dolphin-preparation-atdh\app
     npm ci
     npm test
     cd src-tauri ; cargo test ; cd ..
@@ -81,10 +81,10 @@ Every command in this guide runs in that project folder, the one that holds
 Expected:
 
 - `npm ci` installs exactly the versions in `package-lock.json`.
-- `npm test`: all tests pass (2,667 in 0.9.1, about 20 s).
+- `npm test`: all tests pass (2,667 in 0.9.2, about 20 s).
 - `cargo test`: 10 tests pass (SQLite, CSV export, database upgrades).
 - `npm run app:build` ends with
-  `src-tauri\target\release\bundle\nsis\ATDH Prep_0.9.1_x64-setup.exe`.
+  `src-tauri\target\release\bundle\nsis\Dolphin Preparation - Practice for the ATDH_0.9.2_x64-setup.exe`.
   The first build compiles about 400 crates and takes 5 to 10 minutes.
 
 Other commands:
@@ -122,13 +122,13 @@ installed by the Microsoft bootstrapper only if it is missing.
 
 ## 3. Release check (before every hand-over)
 
-Use a normal Windows account (not admin). Keep a PowerShell window open in the project folder (`C:\dev\atdh-prep\app`, the one with `package.json`) for the check script.
+Use a normal Windows account (not admin). Keep a PowerShell window open in the project folder (`C:\dev\dolphin-preparation-atdh\app`, the one with `package.json`) for the check script.
 
 **A. Install**
 1. Double-click the setup `.exe`. SmartScreen warns because the build is not code-signed:
    **More info > Run anyway**.
-2. Expect **no admin (UAC) prompt**. Keep the default folder (`%LOCALAPPDATA%\ATDH Prep`).
-3. Finish with "Run ATDH Prep" ticked. The app opens.
+2. Expect **no admin (UAC) prompt**. Keep the default folder (`%LOCALAPPDATA%\Dolphin Preparation - Practice for the ATDH`).
+3. Finish with "Run Dolphin Preparation - Practice for the ATDH" ticked. The app opens.
 
 **B. Use every section** (a few questions each is enough)
 1. **Reading Comprehension > Passage drill**: highlight a few words, grade the passage.
@@ -147,16 +147,18 @@ Use a normal Windows account (not admin). Keep a PowerShell window open in the p
 **C. Upgrade keeps history** (when a student already has an older version)
 Run the new setup over the old install. Open **My Progress**: every old session is still
 there. Upgrades always keep data, whatever the uninstaller checkbox shows.
+This applies from version 0.9.2. Older versions used a different name and data folder, so they stay
+installed as a separate app and must be uninstalled by hand.
 
 **D. Uninstall from Windows Settings**
-1. Settings > Apps > Installed apps > ATDH Prep > Uninstall.
+1. Settings > Apps > Installed apps > Dolphin Preparation - Practice for the ATDH > Uninstall.
 2. The box **"Keep my saved progress on this computer"** is unticked. Leave it.
 3. Answer **Yes** to "export your progress first", save the file.
 4. When it finishes, run:
 
        powershell -ExecutionPolicy Bypass -File scripts\check-clean.ps1
 
-   Every line should say **gone**, ending with "Clean: nothing from ATDH Prep is left."
+   Every line should say **gone**, ending with "Clean: nothing from Dolphin Preparation is left."
    The exported CSV is still in Documents.
 
 **E. Uninstall from inside the app**
@@ -177,12 +179,12 @@ keeps it. The uninstaller never touches the shared Microsoft WebView2 runtime.
 
 | What | Location |
 |---|---|
-| App files | `%LOCALAPPDATA%\ATDH Prep` |
-| Saved progress (SQLite) | `%APPDATA%\com.dolphinhp.atdhprep\atdh-prep.sqlite3` |
-| WebView2 cache | `%LOCALAPPDATA%\com.dolphinhp.atdhprep` |
+| App files | `%LOCALAPPDATA%\Dolphin Preparation - Practice for the ATDH` |
+| Saved progress (SQLite) | `%APPDATA%\com.dolphinpreparation.atdh\dolphin-preparation-atdh.sqlite3` |
+| WebView2 cache | `%LOCALAPPDATA%\com.dolphinpreparation.atdh` |
 | Shortcuts | Start menu (and Desktop if chosen) |
-| Uninstall entry | Settings > Apps > Installed apps > ATDH Prep |
-| Installer settings | `HKCU\Software\Dolphin HP\ATDH Prep` |
+| Uninstall entry | Settings > Apps > Installed apps > Dolphin Preparation - Practice for the ATDH |
+| Installer settings | `HKCU\Software\Dolphin Preparation\Dolphin Preparation - Practice for the ATDH` |
 | CSV exports | Only where the student saves them |
 
 The folder name comes from the bundle identifier in `tauri.conf.json`. Changing the

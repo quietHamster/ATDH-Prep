@@ -1,4 +1,4 @@
-// ATDH Prep, Phase 1 engine test.
+// Dolphin Preparation, Phase 1 engine test.
 // Builds curved test solids with replicad (OpenCascade WASM) and projects them
 // to Top / Front / End / oblique line drawings with exact hidden-line removal.
 // Visible edges are solid, hidden edges are dotted. Output: SVG files in ./out.
@@ -143,7 +143,7 @@ const toSVG = (visibleEdges, hiddenEdges, title) => {
   const w = maxX - minX + 2 * m, h = maxY - minY + 2 * m;
   const vb = `${(minX - m).toFixed(3)} ${(-maxY - m).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}`;
   const vp = visibleEdges.map(edgeToPath);
-  const hp = hiddenEdges.map(edgeToPath);
+  const hiddenPaths = hiddenEdges.map(edgeToPath);
   const px = 360; // rendered width in px
   const sw = (w / px) * 2.0; // ~2px line weight
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -152,7 +152,7 @@ const toSVG = (visibleEdges, hiddenEdges, title) => {
   <rect x="${minX - m}" y="${-maxY - m}" width="${w}" height="${h}" fill="white"/>
   <g fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round">
     <g id="hidden" stroke-width="${(sw * 0.8).toFixed(4)}" stroke-dasharray="${(sw * 1.6).toFixed(4)} ${(sw * 2.2).toFixed(4)}">
-${hp.map((d) => `      <path d="${d}"/>`).join("\n")}
+${hiddenPaths.map((d) => `      <path d="${d}"/>`).join("\n")}
     </g>
     <g id="visible" stroke-width="${sw.toFixed(4)}">
 ${vp.map((d) => `      <path d="${d}"/>`).join("\n")}

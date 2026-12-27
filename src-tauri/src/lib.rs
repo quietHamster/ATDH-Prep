@@ -1,9 +1,9 @@
-//! ATDH Prep desktop shell (Tauri 2).
+//! Dolphin Preparation desktop shell (Tauri 2).
 //!
 //! The app writes only to:
 //!   - its install folder (written by the installer, never by the app)
-//!   - the app data folder: %APPDATA%\com.dolphinhp.atdhprep (SQLite database)
-//!   - the WebView2 cache: %LOCALAPPDATA%\com.dolphinhp.atdhprep (managed by WebView2)
+//!   - the app data folder: %APPDATA%\com.dolphinpreparation.atdh (SQLite database)
+//!   - the WebView2 cache: %LOCALAPPDATA%\com.dolphinpreparation.atdh (managed by WebView2)
 //!   - CSV exports, only where the student picks in the Save dialog
 //!
 //! Command line: `--export-progress` opens only the Save dialog, writes the CSV and exits.
@@ -65,7 +65,7 @@ fn set_setting(db: State<Db>, key: String, value: String) -> Result<(), String> 
 
 fn default_export_name() -> String {
     // No date crate needed: the CSV has full timestamps inside.
-    "ATDH Prep progress.csv".to_string()
+    "Dolphin Preparation progress.csv".to_string()
 }
 
 /// Show the Save dialog and write the CSV. Returns the path written, or None if cancelled.
@@ -153,8 +153,8 @@ pub fn run() {
                 Err(e) => {
                     handle
                         .dialog()
-                        .message(format!("ATDH Prep could not open its progress database.\n\n{e}"))
-                        .title("ATDH Prep")
+                        .message(format!("Dolphin Preparation could not open its progress database.\n\n{e}"))
+                        .title("Dolphin Preparation - Practice for the ATDH")
                         .kind(MessageDialogKind::Error)
                         .blocking_show();
                     std::process::exit(1);
@@ -175,7 +175,7 @@ pub fn run() {
                             handle
                                 .dialog()
                                 .message(format!("Export failed: {e}"))
-                                .title("ATDH Prep")
+                                .title("Dolphin Preparation - Practice for the ATDH")
                                 .kind(MessageDialogKind::Error)
                                 .blocking_show();
                         }
@@ -183,7 +183,7 @@ pub fn run() {
                         handle
                             .dialog()
                             .message("There is no practice history to export yet.")
-                            .title("ATDH Prep")
+                            .title("Dolphin Preparation - Practice for the ATDH")
                             .blocking_show();
                     }
                     handle.exit(0);
@@ -205,5 +205,5 @@ pub fn run() {
             uninstall_app
         ])
         .run(tauri::generate_context!())
-        .expect("error while running ATDH Prep");
+        .expect("error while running Dolphin Preparation");
 }

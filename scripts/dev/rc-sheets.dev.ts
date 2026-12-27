@@ -35,7 +35,7 @@ section{border-top:3px solid #0f6e6e;margin-top:18px}
 
 it('reading sheet', () => {
   const keys = process.env.RC_SHEET?.split(',');
-  console.log(readingSheet(process.env.RC_SHEET_FILE ?? 'reading.html', `ATDH Prep Reading Comprehension: ${keys ? keys.length : PASSAGES.length} passage(s)`,
+  console.log(readingSheet(process.env.RC_SHEET_FILE ?? 'reading.html', `Dolphin Preparation Reading Comprehension: ${keys ? keys.length : PASSAGES.length} passage(s)`,
     'Green frame = correct choice (review sheet only). Every passage and question is original, written for this app from the ATDH Reading Comprehension outline (main ideas, inferences and conclusions, relationships among ideas, meaning of words and phrases).', keys));
 });
 
@@ -49,7 +49,7 @@ it('reading spot-check sheet', async () => {
     const pool = PASSAGES.filter((p) => p.area === a && p.key !== 'p01' && p.key !== 'p02');
     return r.pick(pool).key;
   });
-  console.log(readingSheet('spot-check/reading-spot-check.html', `ATDH Prep Reading Comprehension spot check: ${keys.length} random passages (one per subject)`,
+  console.log(readingSheet('spot-check/reading-spot-check.html', `Dolphin Preparation Reading Comprehension spot check: ${keys.length} random passages (one per subject)`,
     `Picked at random (fixed seed) from the ${PASSAGES.length - 2} new passages, one from each subject area. Green frame = correct choice (review sheet only). Every passage and question is original.`, keys));
   console.log('spot-check keys', keys.join(','));
 });

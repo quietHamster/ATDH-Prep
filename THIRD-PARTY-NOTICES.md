@@ -1,6 +1,6 @@
 # Third-party notices
 
-ATDH Prep includes or depends on the open-source components below. Each keeps its own
+Dolphin Preparation includes or depends on the open-source components below. Each keeps its own
 license. Full license texts are in each package's folder under `node_modules/` or in the
 Rust crate sources (`cargo` registry) after `npm ci` and `cargo build`.
 

@@ -1,6 +1,6 @@
 # Privacy and data
 
-ATDH Prep is built for one student studying on their own computer. It collects nothing
+Dolphin Preparation is built for one student studying on their own computer. It collects nothing
 about the student and sends nothing anywhere.
 
 ## What the app does not do
@@ -21,7 +21,7 @@ Microsoft component and follows the computer's Windows privacy and diagnostic-da
 
 ## What is saved
 
-One SQLite file: `%APPDATA%\com.dolphinhp.atdhprep\atdh-prep.sqlite3`.
+One SQLite file: `%APPDATA%\com.dolphinpreparation.atdh\dolphin-preparation-atdh.sqlite3`.
 
 | Table | Contents |
 |---|---|
@@ -32,7 +32,7 @@ One SQLite file: `%APPDATA%\com.dolphinhp.atdhprep\atdh-prep.sqlite3`.
 
 No free text typed by the student is saved. Reading Comprehension highlights are not saved.
 
-The WebView2 engine also keeps its own cache folder at `%LOCALAPPDATA%\com.dolphinhp.atdhprep`.
+The WebView2 engine also keeps its own cache folder at `%LOCALAPPDATA%\com.dolphinpreparation.atdh`.
 
 ## Export
 

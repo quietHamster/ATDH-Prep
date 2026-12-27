@@ -1,10 +1,10 @@
-# ATDH Prep
+# Dolphin Preparation - Practice for the ATDH
 
 A free, offline Windows practice app for the **Admission Test for Dental Hygiene (ATDH)**.
 It covers all six ATDH sections with original practice questions, timed Full Tests, a
 progress dashboard and a review list of missed questions.
 
-> ATDH Prep is an independent study tool. It is **not affiliated with, endorsed by, or
+> Dolphin Preparation is an independent study tool. It is **not affiliated with, endorsed by, or
 > sponsored by the American Dental Association (ADA)**. See the [Disclaimer](#disclaimer).
 
 ## What is in it
@@ -24,14 +24,14 @@ Every question explains the right answer and why each wrong choice is wrong.
 
 ## Privacy
 
-ATDH Prep has **no accounts, no network features, no telemetry, no analytics, no crash
+Dolphin Preparation has **no accounts, no network features, no telemetry, no analytics, no crash
 reporting and no auto-update**. Practice results are saved only in a small SQLite file on
 the student's own computer and are deleted on uninstall unless the student chooses to keep
 them. See [docs/PRIVACY.md](docs/PRIVACY.md) for exactly what is stored.
 
 ## Download and install
 
-For convenience, a ready-made Windows installer (`ATDH Prep_<version>_x64-setup.exe`) is
+For convenience, a ready-made Windows installer (`Dolphin Preparation - Practice for the ATDH_<version>_x64-setup.exe`) is
 attached to each version on the [Releases](../../releases) page, so you can install the app
 without building it. Windows 10 or 11, 64-bit, no admin rights needed. The installer is not
 code-signed, so Windows SmartScreen may warn you: choose **More info > Run anyway**.
@@ -84,7 +84,7 @@ submit questions copied from ADA materials, prep books or other copyrighted sour
 
 ## Disclaimer
 
-- **Use at your own risk.** ATDH Prep is provided "as is", without warranty of any kind, as
+- **Use at your own risk.** Dolphin Preparation is provided "as is", without warranty of any kind, as
   stated in the [MIT License](LICENSE). The authors are not responsible for test results,
   admission decisions, data loss or any other outcome of using it.
 - **Not from the ADA.** All passages, questions, explanations and figures were written for

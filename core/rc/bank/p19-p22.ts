@@ -1,4 +1,4 @@
-// Passages 19-22 (written for ATDH Prep).
+// Passages 19-22 (written for Dolphin Preparation).
 import type { Passage } from '../types';
 import { c, tf } from './author';
 

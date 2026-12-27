@@ -1,4 +1,4 @@
-// Language Usage question bank (Module 4). Original questions written for ATDH Prep from the
+// Language Usage question bank (Module 4). Original questions written for Dolphin Preparation from the
 // six content areas in the ADA ATDH User's Guide (March 2026). Never copy ADA sample items or
 // prep-book material.
 //

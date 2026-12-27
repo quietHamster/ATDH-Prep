@@ -1,4 +1,4 @@
-// Review sample: passages 1 and 2 (written for ATDH Prep).
+// Review sample: passages 1 and 2 (written for Dolphin Preparation).
 import type { Passage } from '../types';
 
 export const P01: Passage = {

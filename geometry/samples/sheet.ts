@@ -87,11 +87,11 @@ export function buildSampleSheet(): { html: string; files: Record<string, string
     add('Oblique with hidden lines', 'Curved silhouettes, hole intersections, dotted hidden edges.', [files['oblique-1.svg'], files['oblique-2.svg']]);
   }
 
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>ATDH Prep: engine samples</title>
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dolphin Preparation: engine samples</title>
 <style>body{font:14px Arial,sans-serif;margin:16px;background:#fff;color:#111;width:1180px}h1{font-size:18px;margin:0 0 4px}
 h2{font-size:15px;margin:14px 0 2px}p{margin:0 0 6px;color:#444}.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 section{border-top:1px solid #ccc;padding-top:6px}</style></head><body>
-<h1>ATDH Prep: shared 3D engine and official drawing style (Phase 3 samples)</h1>
+<h1>Dolphin Preparation: shared 3D engine and official drawing style (Phase 3 samples)</h1>
 <p>All solids are original test shapes. Drawn by OpenCascade hidden-line removal, cleaned and styled by render/.</p>
 ${sections.join('\n')}</body></html>`;
   return { html, files, ms };

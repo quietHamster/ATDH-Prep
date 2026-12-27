@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "ATDH Prep",
-  "version": "0.9.1",
-  "identifier": "com.dolphinhp.atdhprep",
+  "productName": "Dolphin Preparation - Practice for the ATDH",
+  "version": "0.9.2",
+  "identifier": "com.dolphinpreparation.atdh",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "ATDH Prep",
+        "title": "Dolphin Preparation - Practice for the ATDH",
         "width": 1180,
         "height": 860,
         "minWidth": 800,
@@ -28,9 +28,9 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
-    "publisher": "Dolphin HP",
-    "shortDescription": "ATDH Prep",
-    "longDescription": "Offline practice for the ADA Admission Test for Dental Hygiene (ATDH).",
+    "publisher": "Dolphin Preparation",
+    "shortDescription": "Dolphin Preparation - Practice for the ATDH",
+    "longDescription": "Offline practice for the ADA Admission Test for Dental Hygiene (ATDH). Not affiliated with or endorsed by the ADA.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

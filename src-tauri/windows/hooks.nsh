@@ -1,9 +1,9 @@
-; ATDH Prep: additions to the Tauri NSIS installer and uninstaller.
+; Dolphin Preparation: additions to the Tauri NSIS installer and uninstaller.
 ;
 ; Uninstall rules (agreed in the handoff):
 ;   - A real uninstall deletes the student's progress by default:
-;       %APPDATA%\com.dolphinhp.atdhprep       (SQLite database)
-;       %LOCALAPPDATA%\com.dolphinhp.atdhprep  (WebView2 cache)
+;       %APPDATA%\com.dolphinpreparation.atdh       (SQLite database)
+;       %LOCALAPPDATA%\com.dolphinpreparation.atdh  (WebView2 cache)
 ;     plus app files, shortcuts and the uninstall registry entry (Tauri does those).
 ;   - The confirm page checkbox is relabelled "Keep my saved progress on this computer"
 ;     (see English.nsh). Unticked, the default, means delete.
@@ -59,7 +59,7 @@ Var AtdhArg
     ClearErrors
     ${GetOptions} $InstallerArgs "/FROMAPP" $AtdhArg
     ${If} ${Errors}
-    ${AndIf} ${FileExists} "$APPDATA\${BUNDLEID}\atdh-prep.sqlite3"
+    ${AndIf} ${FileExists} "$APPDATA\${BUNDLEID}\dolphin-preparation-atdh.sqlite3"
     ${AndIf} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
       MessageBox MB_YESNO|MB_ICONQUESTION "Uninstalling deletes your saved practice history from this computer.$\r$\n$\r$\nDo you want to export your progress to a spreadsheet (CSV) file first?" /SD IDNO IDNO atdh_skip_export
         DetailPrint "Exporting progress before uninstall..."
@@ -86,7 +86,7 @@ Var AtdhArg
     ${EndIf}
     ${If} ${FileExists} "$LOCALAPPDATA\${BUNDLEID}\*.*"
     ${OrIf} ${FileExists} "$APPDATA\${BUNDLEID}\*.*"
-      DetailPrint "Some ATDH Prep data could not be removed. Close any ATDH Prep windows and delete these folders by hand:"
+      DetailPrint "Some Dolphin Preparation data could not be removed. Close any Dolphin Preparation windows and delete these folders by hand:"
       DetailPrint "  $APPDATA\${BUNDLEID}"
       DetailPrint "  $LOCALAPPDATA\${BUNDLEID}"
     ${Else}

@@ -1,4 +1,4 @@
-// Passages 27-30 (written for ATDH Prep).
+// Passages 27-30 (written for Dolphin Preparation).
 import type { Passage } from '../types';
 import { c, tf } from './author';
 

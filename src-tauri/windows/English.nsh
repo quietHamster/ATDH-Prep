@@ -1,17 +1,17 @@
-; English strings for the ATDH Prep installer. Copied from tauri-bundler 2.11.1 with two changes:
+; English strings for the Dolphin Preparation installer. Copied from tauri-bundler 2.11.1 with two changes:
 ; product name filled in, and the uninstall checkbox relabelled (see hooks.nsh).
 LangString addOrReinstall ${LANG_ENGLISH} "Add/Reinstall components"
 LangString alreadyInstalled ${LANG_ENGLISH} "Already Installed"
 LangString alreadyInstalledLong ${LANG_ENGLISH} "${PRODUCTNAME} ${VERSION} is already installed. Select the operation you want to perform and click Next to continue."
-LangString appRunning ${LANG_ENGLISH} "ATDH Prep is running! Please close it first then try again."
-LangString noPermissionToCloseApp ${LANG_ENGLISH} "Insufficient permissions to close ATDH Prep, please close it and try again"
-LangString appRunningOkKill ${LANG_ENGLISH} "ATDH Prep is running!$\nClick OK to kill it"
+LangString appRunning ${LANG_ENGLISH} "Dolphin Preparation is running! Please close it first then try again."
+LangString noPermissionToCloseApp ${LANG_ENGLISH} "Insufficient permissions to close Dolphin Preparation, please close it and try again"
+LangString appRunningOkKill ${LANG_ENGLISH} "Dolphin Preparation is running!$\nClick OK to kill it"
 LangString chooseMaintenanceOption ${LANG_ENGLISH} "Choose the maintenance option to perform."
 LangString chooseHowToInstall ${LANG_ENGLISH} "Choose how you want to install ${PRODUCTNAME}."
 LangString createDesktop ${LANG_ENGLISH} "Create desktop shortcut"
 LangString dontUninstall ${LANG_ENGLISH} "Do not uninstall"
 LangString dontUninstallDowngrade ${LANG_ENGLISH} "Do not uninstall (Downgrading without uninstall is disabled for this installer)"
-LangString failedToKillApp ${LANG_ENGLISH} "Failed to kill ATDH Prep. Please close it first then try again"
+LangString failedToKillApp ${LANG_ENGLISH} "Failed to kill Dolphin Preparation. Please close it first then try again"
 LangString installingWebview2 ${LANG_ENGLISH} "Installing WebView2..."
 LangString newerVersionInstalled ${LANG_ENGLISH} "A newer version of ${PRODUCTNAME} is already installed! It is not recommended that you install an older version. If you really want to install this older version, it's better to uninstall the current version first. Select the operation you want to perform and click Next to continue."
 LangString older ${LANG_ENGLISH} "older"

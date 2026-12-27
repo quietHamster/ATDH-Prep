@@ -1,4 +1,4 @@
-// Biology question bank (original questions written for ATDH Prep).
+// Biology question bank (original questions written for Dolphin Preparation).
 import type { AuthoredQ } from '../types';
 import CELL_1 from './full/bio-cell-1';
 import CELL_2 from './full/bio-cell-2';

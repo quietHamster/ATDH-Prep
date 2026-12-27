@@ -1,4 +1,4 @@
-// ATDH Prep: prototype question generators, carried over UNCHANGED from the
+// Dolphin Preparation: prototype question generators, carried over UNCHANGED from the
 // "ATDH Perceptual Ability Practice Bank" artifact (generator version "proto1").
 // Do not edit: saved attempts reference these items by id (generator + version + seed),
 // and tests/prototype-parity.test.ts checks this file still matches the prototype.

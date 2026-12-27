@@ -1,11 +1,11 @@
-# ATDH Prep: developer notes
+# Dolphin Preparation: developer notes
 
 Notes for anyone changing the code or the question banks. For building and the release
 check see [BUILDING.md](BUILDING.md); for what the app stores see [PRIVACY.md](PRIVACY.md).
 
 Build history: Perceptual Ability (app 0.2.0 to 0.5.0), Biology and General Chemistry
 (0.6.0), Reading Comprehension (0.7.0), Language Usage (0.8.0), Quantitative Reasoning
-(0.9.0), open-source preparation (0.9.1).
+(0.9.0), open-source preparation (0.9.1), new app name (0.9.2).
 
 ## Layout
 
@@ -46,7 +46,7 @@ Full Windows steps and the release check: [BUILDING.md](BUILDING.md).
 
 ## Data
 
-- Database: `%APPDATA%\com.dolphinhp.atdhprep\atdh-prep.sqlite3`
+- Database: `%APPDATA%\com.dolphinpreparation.atdh\dolphin-preparation-atdh.sqlite3`
 - Tables: `sessions`, `attempts`, `settings`, `reviews` (retries from Review; schema v2, app 0.5.0; never counted in scores). Schema version in `PRAGMA user_version`.
 - Migrations run on every start (`src-tauri/src/db.rs`). Never edit a shipped migration; add a new one.
 - Item ids are `generator.version.seed`. Prototype: `aper.proto1.s12.q3` (set 12, question 3).

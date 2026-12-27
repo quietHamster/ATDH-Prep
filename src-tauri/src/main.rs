@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    atdh_prep_lib::run()
+    dolphin_preparation_atdh_lib::run()
 }

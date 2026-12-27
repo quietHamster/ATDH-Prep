@@ -1,4 +1,4 @@
-// General Chemistry question bank (original questions written for ATDH Prep).
+// General Chemistry question bank (original questions written for Dolphin Preparation).
 // Calculation questions with changing numbers live in ../chem-gen.ts.
 import type { AuthoredQ } from '../types';
 import STOICH from './full/chem-stoich';

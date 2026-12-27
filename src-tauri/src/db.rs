@@ -1,6 +1,6 @@
-//! SQLite storage for ATDH Prep.
+//! SQLite storage for Dolphin Preparation.
 //!
-//! The database lives in the app data folder (%APPDATA%\com.dolphinhp.atdhprep on Windows).
+//! The database lives in the app data folder (%APPDATA%\com.dolphinpreparation.atdh on Windows).
 //! Migrations run on every start, so a newer .exe upgrades an older database in place and
 //! keeps the student's history. Never edit a migration that has shipped: add a new one.
 
@@ -8,7 +8,7 @@ use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
-pub const DB_FILE: &str = "atdh-prep.sqlite3";
+pub const DB_FILE: &str = "dolphin-preparation-atdh.sqlite3";
 
 /// Ordered list of migrations. Index + 1 is the schema version stored in `PRAGMA user_version`.
 const MIGRATIONS: &[&str] = &[
@@ -85,7 +85,7 @@ pub fn migrate(conn: &mut Connection) -> rusqlite::Result<Vec<i64>> {
     if current > latest_version() {
         // Database written by a newer app. Refuse rather than risk damaging it.
         return Err(rusqlite::Error::InvalidParameterName(format!(
-            "database schema v{current} is newer than this app (v{}). Install the newer ATDH Prep.",
+            "database schema v{current} is newer than this app (v{}). Install the newer Dolphin Preparation.",
             latest_version()
         )));
     }

@@ -35,7 +35,7 @@ const written = (s: SciSection) => topicsOf(s).map((t) => ({
 })).filter((g) => g.items.length);
 
 it('biology sheet', () => {
-  console.log(sheet('biology.html', `ATDH Prep Biology: all ${BANKS.BIO.length} written questions`,
+  console.log(sheet('biology.html', `Dolphin Preparation Biology: all ${BANKS.BIO.length} written questions`,
     'Green frame = correct choice (review sheet only). Original questions written from the ATDH Biology outline; each cites the OpenStax Biology 2e chapter that backs it.', written('BIO')));
 });
 
@@ -44,13 +44,13 @@ it('chemistry sheet', () => {
     head: `Calculation: ${t.name} (${topicById(t.topic)!.short}), one example per level`,
     items: ([1, 2, 3] as Level[]).map((lv) => ({ item: generatedItem(`chem.v1.${t.key}.L${lv}.s${lv}.q1`, t.key, lv, `s${lv}.q1`), tag: 'generated' })),
   }));
-  console.log(sheet('chemistry.html', `ATDH Prep General Chemistry: all ${BANKS.CHEM.length} written questions + ${TEMPLATES.length} calculation types`,
+  console.log(sheet('chemistry.html', `Dolphin Preparation General Chemistry: all ${BANKS.CHEM.length} written questions + ${TEMPLATES.length} calculation types`,
     'Green frame = correct choice (review sheet only). Written questions follow the ATDH General Chemistry outline and cite OpenStax Chemistry 2e. Calculation questions get new numbers in every set; the code works out each answer and the tests re-check 900 versions of each type.',
     [...written('CHEM'), ...gens]));
 });
 
 it('language usage sheet', () => {
-  console.log(sheet('language-usage.html', `ATDH Prep Language Usage: all ${BANKS.LU.length} questions`,
+  console.log(sheet('language-usage.html', `Dolphin Preparation Language Usage: all ${BANKS.LU.length} questions`,
     'Green frame = correct choice (review sheet only). Original questions written from the six Language Usage content areas in the ADA ATDH User\'s Guide (March 2026). Each explanation says why every wrong choice is wrong and names the rule tested. If one looks wrong, tell me its id (for example lu.v1.gram-003).', written('LU')));
 });
 
@@ -84,7 +84,7 @@ it('spot-check sheets', () => {
     });
     const n = groups.reduce((a, g) => a + g.items.length, 0);
     console.log(sheet(`spot-check/${s === 'BIO' ? 'biology' : 'chemistry'}-spot-check.html`,
-      `ATDH Prep ${book}: spot check (${n} random questions, ${PER_TOPIC[s]} per topic, from ${BANKS[s].length})`,
+      `Dolphin Preparation ${book}: spot check (${n} random questions, ${PER_TOPIC[s]} per topic, from ${BANKS[s].length})`,
       `One short random sheet per topic from the new questions (the approved review sample is left out). Green frame = correct choice (review sheet only). Each question cites the OpenStax ${s === 'BIO' ? 'Biology' : 'Chemistry'} 2e chapter that backs it. If one looks wrong, tell me its id (for example ${s === 'BIO' ? 'bio.v1.cell-012' : 'chem.v1.gas-007'}).`, groups));
   }
 });
@@ -97,7 +97,7 @@ it('language usage spot-check sheet', () => {
   });
   const n = groups.reduce((a, g) => a + g.items.length, 0);
   console.log(sheet('spot-check/language-usage-spot-check.html',
-    `ATDH Prep Language Usage: spot check (${n} random questions, ${PER_TOPIC.LU} per topic, from ${BANKS.LU.length})`,
+    `Dolphin Preparation Language Usage: spot check (${n} random questions, ${PER_TOPIC.LU} per topic, from ${BANKS.LU.length})`,
     'One random pick per topic from the 270 new questions (the approved sample is left out). Green frame = correct choice (review sheet only). Each explanation names the rule tested. If one looks wrong, tell me its id (for example lu.v1.syn-031).', groups));
 });
 
@@ -107,7 +107,7 @@ it('quantitative reasoning sheet', () => {
     head: `Generated: ${t.name} (${topicById(t.topic)!.short}), one example per level`,
     items: ([1, 2, 3] as Level[]).map((lv) => ({ item: generatedItem(`qr.v1.${t.key}.L${lv}.s${lv + 4}.q1`, t.key, lv, `s${lv + 4}.q1`), tag: 'generated' })),
   }));
-  console.log(sheet('quantitative-reasoning.html', `ATDH Prep Quantitative Reasoning: ${BANKS.QR.length} written questions + ${QR_TEMPLATES.length} generated question types`,
+  console.log(sheet('quantitative-reasoning.html', `Dolphin Preparation Quantitative Reasoning: ${BANKS.QR.length} written questions + ${QR_TEMPLATES.length} generated question types`,
     'Green frame = correct choice (review sheet only). Original questions written from the four Quantitative Reasoning content areas in the ADA ATDH User\'s Guide (March 2026); all tables and graphs use made-up data. Generated questions get new numbers in every set: the code works out each answer, each wrong choice is a common mistake, and the tests re-check thousands of versions. If one looks wrong, tell me its id (for example qr.v1.alg-002).',
     [...written('QR'), ...gens]));
 });
@@ -127,7 +127,7 @@ it('quantitative reasoning spot-check sheet', () => {
   });
   const n = groups.reduce((a, g) => a + g.items.length, 0);
   console.log(sheet('spot-check/quantitative-reasoning-spot-check.html',
-    `ATDH Prep Quantitative Reasoning: spot check (${n} random written questions from ${BANKS.QR.length}, plus all ${QR_TEMPLATES.length} generated types)`,
+    `Dolphin Preparation Quantitative Reasoning: spot check (${n} random written questions from ${BANKS.QR.length}, plus all ${QR_TEMPLATES.length} generated types)`,
     'Written: 6 picked at random per topic from the 228 new questions (the approved sample is left out). Generated: one fresh set of numbers for each of the 20 types, at a random level. Green frame = correct choice (review sheet only). If one looks wrong, tell me its id (for example qr.v1.word-031).',
     [...groups, { head: `Generated question types: one new example each (${gens.length})`, items: gens }]));
 });

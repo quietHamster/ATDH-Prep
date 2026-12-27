@@ -1,4 +1,4 @@
-# Publishing ATDH Prep on GitHub
+# Publishing Dolphin Preparation on GitHub
 
 How to put the source on GitHub and offer the Windows installer for download.
 Only the source goes into the repository. Build output, installers, review sheets and local
@@ -24,17 +24,17 @@ The lock files are pushed on purpose: they make every build use the same depende
    **Keep my email addresses private**, and copy the address that ends in
    `@users.noreply.github.com`. Then in PowerShell:
 
-       git config --global user.name "Dolphin HP"
+       git config --global user.name "Dolphin Preparation"
        git config --global user.email "<the noreply address>"
 
 ## First push
 
-1. On GitHub, press **+ > New repository**. Name it (for example `atdh-prep`), choose
+1. On GitHub, press **+ > New repository**. Name it (for example `dolphin-preparation-atdh`), choose
    **Public**, and leave **Add a README**, **.gitignore** and **license** all unticked
    (the project already has them). Press **Create repository**.
 2. In PowerShell, go to the project folder (the one that holds `package.json`):
 
-       cd C:\dev\atdh-prep\app
+       cd C:\dev\dolphin-preparation-atdh\app
 
 3. Check what will be pushed. The source zip already contains one prepared commit.
 
@@ -46,7 +46,7 @@ The lock files are pushed on purpose: they make every build use the same depende
    `git add -A` and `git commit -m "Describe the change"`.
 4. Connect and push (replace the address with your new repository's address):
 
-       git remote add origin https://github.com/<your-account>/atdh-prep.git
+       git remote add origin https://github.com/<your-account>/dolphin-preparation-atdh.git
        git branch -M main
        git push -u origin main
 
@@ -58,18 +58,18 @@ The lock files are pushed on purpose: they make every build use the same depende
 
 1. Build the installer (see [BUILDING.md](BUILDING.md)) and run the release check.
 2. On the repository page press **Releases > Draft a new release** (or **Create a new release**).
-3. **Choose a tag**: type `v0.9.1` and pick "Create new tag on publish".
-4. Title: `ATDH Prep 0.9.1`. In the description, paste a short note, for example:
+3. **Choose a tag**: type `v0.9.2` and pick "Create new tag on publish".
+4. Title: `Dolphin Preparation - Practice for the ATDH 0.9.2`. In the description, paste a short note, for example:
 
        Windows 10/11 (64-bit) installer. Not code-signed: if SmartScreen warns, choose
        More info > Run anyway. Use at your own risk. Not affiliated with or endorsed by the ADA.
 
-5. Drag in `src-tauri\target\release\bundle\nsis\ATDH Prep_0.9.1_x64-setup.exe`.
-   Optional: also attach `THIRD-PARTY-NOTICES.md` (the installer includes the LGPL
-   OpenCascade engine), and paste the installer's checksum into the description so people
-   can verify the download:
+5. Drag in `src-tauri\target\release\bundle\nsis\Dolphin Preparation - Practice for the ATDH_0.9.2_x64-setup.exe`.
+   Also attach `THIRD-PARTY-NOTICES.md` and `LGPL-2.1.txt` (the installer includes the LGPL
+   OpenCascade engine). Optional: paste the installer's checksum into the description so
+   people can verify the download:
 
-       Get-FileHash "src-tauri\target\release\bundle\nsis\ATDH Prep_0.9.1_x64-setup.exe"
+       Get-FileHash "src-tauri\target\release\bundle\nsis\Dolphin Preparation - Practice for the ATDH_0.9.2_x64-setup.exe"
 
 6. Press **Publish release**. The README's Releases link now leads to the download.
 
@@ -79,11 +79,11 @@ The lock files are pushed on purpose: they make every build use the same depende
 2. Commit and push:
 
        git add -A
-       git commit -m "ATDH Prep 0.9.2: what changed"
+       git commit -m "Version 0.9.3: what changed"
        git push
 
-3. Build, run the release check, and publish a new Release with tag `v0.9.2` and the new
+3. Build, run the release check, and publish a new Release with tag `v0.9.3` and the new
    installer.
 
-Never commit a student's database (`atdh-prep.sqlite3`) or exported CSV files. `.gitignore`
+Never commit a student's database (`dolphin-preparation-atdh.sqlite3`) or exported CSV files. `.gitignore`
 blocks them, but check `git status` before each commit.

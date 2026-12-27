@@ -1,10 +1,10 @@
-# ATDH Prep: User Guide
+# Dolphin Preparation - Practice for the ATDH: User Guide
 
-For the student, and for a parent or coach helping them. ATDH Prep is a practice app for the
+For the student, and for a parent or coach helping them. Dolphin Preparation is a practice app for the
 Admission Test for Dental Hygiene (ATDH). It works fully offline and keeps your results only
 on this computer.
 
-ATDH Prep is not made by or connected with the American Dental Association (ADA); the app says so at the bottom of every page. All
+Dolphin Preparation is not made by or connected with the American Dental Association (ADA); the app says so at the bottom of every page. All
 questions are original practice questions. Check the ADA's current candidate guide for the
 official test rules.
 
@@ -14,13 +14,15 @@ official test rules.
 
 You need Windows 10 or 11 (64-bit). No admin password is needed.
 
-1. Double-click `ATDH Prep_0.9.1_x64-setup.exe`.
+1. Double-click `Dolphin Preparation - Practice for the ATDH_0.9.2_x64-setup.exe`.
 2. Windows may say **"Windows protected your PC"** because the app is not code-signed.
    Click **More info**, then **Run anyway**.
-3. Keep the default folder and click through. Leave **Run ATDH Prep** ticked at the end.
-4. Next time, open **ATDH Prep** from the Start menu.
+3. Keep the default folder and click through. Leave **Run Dolphin Preparation - Practice for the ATDH** ticked at the end.
+4. Next time, open **Dolphin Preparation - Practice for the ATDH** from the Start menu.
 
 **Updating:** run the newer setup file. Your saved progress is always kept.
+Exception: version 0.9.1 and older used a different name, so Windows treats it as a separate app
+and its progress does not move over. Uninstall it from Settings > Apps when you no longer need it.
 
 ---
 
@@ -139,7 +141,7 @@ wrong, write down the id and tell the person who maintains the app.
 - The CSV is a record for you; the app cannot load it back in. To keep history inside the app
   on the same computer, use the **Keep my saved progress** option when uninstalling (below).
 - Advanced: the whole history is one file,
-  `%APPDATA%\com.dolphinhp.atdhprep\atdh-prep.sqlite3`. With the app closed, copying that file
+  `%APPDATA%\com.dolphinpreparation.atdh\dolphin-preparation-atdh.sqlite3`. With the app closed, copying that file
   to the same place on another computer (after installing the app there) moves the history.
 
 ---
@@ -150,7 +152,7 @@ Either way works:
 
 - **In the app:** My Progress > **Uninstall...**. It offers **Export my progress first**, then
   **Uninstall now**.
-- **In Windows:** Settings > Apps > Installed apps > ATDH Prep > Uninstall. It asks whether to
+- **In Windows:** Settings > Apps > Installed apps > Dolphin Preparation - Practice for the ATDH > Uninstall. It asks whether to
   export your progress first.
 
 By default uninstalling **deletes your saved progress** from this computer. Tick
